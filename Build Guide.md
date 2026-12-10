@@ -67,11 +67,9 @@ Tinning the pads:\
 All Done, with the correct orientation:\
 ![](images/hotswap%20sockets%20back.png)
 
-### 6. Flash Pi Pico with firmware
-#### Prequisites:
-QMK set up and ready to go. 
+### 6. Build and flash the firmware
 
-This keyboard's source code can be found in this repo in ```firmware/3x4_macropad/```. Copy and paste the entire folder, including the ```3x4_macropad``` part, into the keyboards folder in QMK. Compile the firmware using ```qmk compile -kb 3x4_macropad -km default```. This should generate a ```.uf2``` file that can now be flashed onto the Pi Pico. The flashing process for the RP2040, which is the microcontroller on the Pi Pico, is different from the usual STM32 or AVR processors. When put into flashing mode, which can be done by plugging the board in while holding the ```BOOTSEL``` button, the Pi appears as a USB drive. Flash the board by dragging the ```.uf2``` to the Pi in File Explorer/Finder/any file manager. The USB drive should dissapear and the pi should reboot itself as a keyboard after a couple of seconds. 
+Follow the [QMK MSYS build and flashing instructions](firmware/3x4_macropad/readme.md#build-on-windows-with-qmk-msys) to compile the `ideas32/3x4_macropad/rev0` target and flash the WeAct board over USB. You can flash the controller before soldering it to the PCB.
 
 ### 7. Pi Pico:
 Solder the Pi Pico face-down on the topside of the PCB using the included headers. This means the usb-c port is in between the microcontroller's PCB and the keyboard's PCB, facing away from the encoder, and the golden "WeAct Studio" logo is face up. You should be able to access the reset button after soldering. Everything before this has been on the back side, so this is a good place to check your work. See [this guide](https://docs.splitkb.com/hc/en-us/articles/6331218321180-Aurora-Build-Guide-14b-Microcontroller-headers-).

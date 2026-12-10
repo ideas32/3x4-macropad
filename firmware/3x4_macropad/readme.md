@@ -1,26 +1,28 @@
-# 3x4_macropad
+# Ideas32 3x4 macropad
 
-![3x4_macropad](imgur.com image replace me!)
+A 12-switch macropad with a rotary encoder and push switch, per-key RGB, underglow and an optional SSD1306 128×32 OLED.
 
-A 3x4 macropad with encoder and 128x64 oled support. Uses the WeAct Studio RP2040 Core Board (WeAct Studio Pi Pico) as the microcontroller. 
 * Keyboard Maintainer: [Kean Li](https://github.com/ideas32)
-* Hardware Supported: WeAct RP2040 Coreboard (WeAct Pi Pico)
-* Hardware Availability: *Links to where you can find this hardware*
+* Hardware Supported: Ideas32 rev0 PCB with the WeAct Studio RP2040 Core Board
+* Hardware Availability: [PCB, parts list and build guide](https://github.com/ideas32/3x4-macropad)
 
-Make example for this keyboard (after setting up your build environment):
+## Build on Windows with QMK MSYS
 
-    make 3x4_macropad:default
+1. Install [QMK MSYS](https://msys.qmk.fm/) and open its terminal. On a new installation, run `qmk setup` to create the QMK firmware checkout and install its dependencies.
+2. Run `qmk doctor` and find the **QMK home** path in its output. Open that folder in File Explorer, then open its `keyboards` directory and create an `ideas32` folder there if needed.
+3. From this macropad repository, copy the entire `firmware/3x4_macropad` folder into `keyboards/ideas32/`. If a previous copy exists at the destination, move it outside QMK home first to preserve custom keymaps and remove obsolete build files from the target. The revision file should now be at `keyboards/ideas32/3x4_macropad/rev0/keyboard.json` under QMK home.
+4. In QMK MSYS, check that QMK recognizes the RP2040 and compile the default keymap.
 
-Flashing example for this keyboard:
+```sh
+qmk info -kb ideas32/3x4_macropad/rev0
+qmk compile -kb ideas32/3x4_macropad/rev0 -km default
+```
 
-    make 3x4_macropad:default:flash
+The controller can be unplugged during compilation. If QMK reports an invalid keyboard, check the QMK home path and the location of `rev0/keyboard.json` in step 3.
 
-See the [build environment setup](https://docs.qmk.fm/#/getting_started_build_tools) and the [make instructions](https://docs.qmk.fm/#/getting_started_make_guide) for more information. Brand new to QMK? Start with our [Complete Newbs Guide](https://docs.qmk.fm/#/newbs).
+## Flash the WeAct RP2040 Core Board
 
-## Bootloader
-
-Enter the bootloader in 3 ways:
-
-* **Bootmagic reset**: Hold down the top-left key and plug in the keyboard
-* **Physical reset button**: Press the button on the Pi Pico labeled "BOOTSEL" while plugging the keyboard in
-* **Keycode in layout**: Press the key mapped to `QK_BOOT` if it is available
+1. Locate `ideas32_3x4_macropad_rev0_default.uf2` in QMK home.
+2. Hold **BOOTSEL** while plugging the controller into USB, then release it. Windows should show a drive named **RPI-RP2**.
+3. Copy the UF2 onto **RPI-RP2**. The drive disappears when the controller reboots.
+4. Once the macropad is assembled, open Notepad and press the top three keys from left to right. The default keymap should type `789`.

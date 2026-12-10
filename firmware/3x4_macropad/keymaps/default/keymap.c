@@ -3,6 +3,8 @@
 
 #include QMK_KEYBOARD_H
 
+enum custom_keycodes { PAD_BREATHE = SAFE_RANGE };
+
 enum layers {
     _BASE,
     _RAISE
@@ -15,8 +17,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                  KC_1   , KC_2   , KC_3   ,
     MO(_RAISE),  KC_0   , KC_DOT , KC_ENT ),
     [_RAISE] = LAYOUT(
-                 RGB_M_B, RGB_VAI, RGB_MOD,
-                 RGB_TOG, RGB_VAD, VK_TOGG,
+                 PAD_BREATHE, RM_VALU, RM_NEXT,
+                 RM_TOGG, RM_VALD, VK_TOGG,
                  _______, _______, _______,
         _______, _______, _______, _______)
 };
@@ -27,3 +29,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         [_RAISE] = {ENCODER_CCW_CW(KC_VOLU, KC_VOLD)}
     };
 #endif
+
+bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+    if (keycode == PAD_BREATHE) {
+        if (record->event.pressed) {
+            rgb_matrix_mode(RGB_MATRIX_BREATHING);
+        }
+        return false;
+    }
+    return true;
+}

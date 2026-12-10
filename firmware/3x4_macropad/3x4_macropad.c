@@ -26,7 +26,7 @@ uint32_t timed_wpm_timer = 0;
 
 bool process_record_kb(uint16_t keycode, keyrecord_t *record) {
     if (!process_record_user(keycode, record)) {
-        return process_record_user(keycode, record);
+        return false;
     }
     if (record->event.pressed){
         timed_wpm = get_current_wpm();
@@ -40,7 +40,7 @@ bool process_record_kb(uint16_t keycode, keyrecord_t *record) {
 
 void render_wpm(void) {
 
-    uint32_t time_diff = abs(timed_wpm_timer - timer_read32());
+    uint32_t time_diff = timer_elapsed32(timed_wpm_timer);
     if (time_diff >= 1000) {
         set_current_wpm(0);
         timed_wpm = 0;
