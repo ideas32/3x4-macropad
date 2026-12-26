@@ -37,7 +37,7 @@ Total cost excluding filament, switches, and keycaps when sourced from AliExpres
 - Screwdriver
 - Soldering iron, solder, and basic soldering skills (SMD and THT)
 - Flush cutters
-- QMK source code and knowlege of how to build from source
+- [QMK MSYS build and flashing instructions](firmware/3x4_macropad/readme.md#build-on-windows-with-qmk-msys)
 - 3D printer and filament
 # [Build Guide](Build%20Guide.md)
 

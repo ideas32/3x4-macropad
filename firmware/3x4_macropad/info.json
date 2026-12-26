@@ -1,7 +1,7 @@
 {
     "manufacturer": "Kean Li",
     "maintainer": "ideas32",
-    "url": "",
+    "url": "https://github.com/ideas32/3x4-macropad",
     "usb": {
         "vid": "0xFEED"
     },

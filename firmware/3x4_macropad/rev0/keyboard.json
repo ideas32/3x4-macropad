@@ -8,6 +8,9 @@
         "device_version": "1.0.0",
         "pid": "0x0000"
     },
+    "host": {"default": {"nkro": true}},
+    "ws2812": {"pin": "GP11", "driver": "vendor"},
+    "bootmagic": {"matrix": [0, 1]},
     "features": {
         "bootmagic": true,
         "command": true,
@@ -18,7 +21,6 @@
         "encoder": true,
         "oled": true,
         "rgb_matrix": true,
-        "i2c": true,
         "wpm": true
     },
     "matrix_pins": {
@@ -26,8 +28,6 @@
         "rows": ["GP19", "GP18", "GP17", "GP16"]
     },
     "rgb_matrix": {
-        "pin": "GP11",
-        "led_count": 16,
         "driver": "ws2812",
         "layout": [
             // underglow
@@ -56,7 +56,7 @@
             "layout": [
                 { "matrix": [0, 1], "x": 0, "y": 0 },
                 { "matrix": [0, 2], "x": 1, "y": 0 },
-                { "matrix": [0, 3], "x": 1, "y": 0 },
+                { "matrix": [0, 3], "x": 2, "y": 0 },
                 { "matrix": [1, 1], "x": 0, "y": 1 },
                 { "matrix": [1, 2], "x": 1, "y": 1 },
                 { "matrix": [1, 3], "x": 2, "y": 1 },
@@ -71,7 +71,6 @@
         }
     },
     "encoder": {
-        "enabled": true,
         "rotary": [
             {
                 "pin_a": "GP14",
